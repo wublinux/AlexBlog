@@ -439,6 +439,8 @@ const pidanConfigJson = serializeJsonLd({
 <script type="application/json" id="pidan-config" set:html={pidanConfigJson} />
 
 <script>
+	import { readSavedState, writeSavedState } from '../data/pet/state';
+
 	(() => {
 		const configEl = document.getElementById('pidan-config');
 		let parsedConfig: {
@@ -455,27 +457,8 @@ const pidanConfigJson = serializeJsonLd({
 		let cardsPayload = Array.isArray(parsedConfig.cardsPayload) ? parsedConfig.cardsPayload : [];
 		let dialogues = parsedConfig.dialogues || { greet: [], idle: [], happy: [], sleep: [] };
 
-		const STORAGE_KEY = 'alexblog_pidan_v1';
-
 		const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 		const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-
-		const readSavedState = () => {
-			try {
-				const raw = localStorage.getItem(STORAGE_KEY);
-				if (!raw) return {};
-				const parsed = JSON.parse(raw);
-				return parsed && typeof parsed === 'object' ? parsed : {};
-			} catch {
-				return {};
-			}
-		};
-
-		const writeSavedState = (state) => {
-			try {
-				localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-			} catch {}
-		};
 
 		const bootPidan = () => {
 			const root = document.querySelector('[data-pidan-root]');
@@ -535,8 +518,8 @@ const pidanConfigJson = serializeJsonLd({
 
 			const initialBounds = getBounds();
 			const state = {
-				mode: saved.mode === 'real' ? 'real' : 'chibi',
-				minimized: Boolean(saved.minimized),
+				mode: location.hash === '#pidan' || saved.mode === 'real' ? 'real' : 'chibi',
+				minimized: location.hash !== '#pidan' && Boolean(saved.minimized),
 				collar: Boolean(saved.collar),
 				photoIndex: Number.isInteger(saved.photoIndex)
 					? clamp(saved.photoIndex, 0, cardsPayload.length - 1)

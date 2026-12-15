@@ -1,0 +1,39 @@
+---
+import { readFileSync } from 'node:fs';
+// The same repository-owned HTML fragment is used by both homepages.
+const content = readFileSync('public/easter-egg/content.html', 'utf8');
+---
+
+<dialog
+	data-easter-egg-overlay
+	aria-label="7.7"
+	class="m-auto max-w-[min(90vw,32rem)] rounded-2xl p-8 text-center text-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+>
+	<form method="dialog">
+		<button aria-label="关闭" class="absolute top-1 right-2 h-8 w-8 text-xl">
+			×
+		</button>
+	</form>
+	<div data-easter-egg-content class="font-serif leading-relaxed" set:html={content} />
+</dialog>
+<script>
+	document.addEventListener('astro:page-load', () => {
+		const trigger = document.querySelector<HTMLElement>('[data-easter-egg-trigger]');
+		const overlay = document.querySelector<HTMLDialogElement>('[data-easter-egg-overlay]');
+		if (!trigger || !overlay) return;
+		let clicks = 0;
+		let last = 0;
+		trigger.onclick = () => {
+			const now = performance.now();
+			clicks = now - last < 2000 ? clicks + 1 : 1;
+			last = now;
+			if (clicks === 5) {
+				clicks = 0;
+				overlay.showModal();
+			}
+		};
+		overlay.onclick = (event) => {
+			if (event.target === overlay) overlay.close();
+		};
+	});
+</script>

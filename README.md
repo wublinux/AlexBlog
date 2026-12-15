@@ -21,6 +21,12 @@ A static Astro + Tailwind personal blog for technical notes, projects, and long-
 - Responsive design with mobile drawer navigation
 - Code block copy button and expand/collapse
 
+## Sea station
+
+The home page at `/` lists three recent posts and offers Pagefind search. Its menu opens the original home page at `/classic/`, the terminal at `/classic/#terminal` and Pidan’s photo cards at `/classic/#pidan`. Both pages use the same 7.7 interaction and Pidan feeding counter. The station reads dialogue from the existing Pidan configuration.
+
+After a build, preview both desktop and phone layouts. Open a post, search, feed Pidan, then check the counter in the classic view. The train cycles every 36 seconds. Pause, resume and scenic mode are in the lower controls. Reduced motion starts the scene paused. Live wallpaper rotation requires the production wallpaper API.
+
 ## Development
 
 ```bash
