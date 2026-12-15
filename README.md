@@ -27,6 +27,8 @@ The home page at `/` lists three recent posts and offers Pagefind search. Its me
 
 After a build, preview both desktop and phone layouts. Open a post, search, feed Pidan, then check the counter in the classic view. The train cycles every 36 seconds. Pause, resume and scenic mode are in the lower controls. Reduced motion starts the scene paused. Live wallpaper rotation requires the production wallpaper API.
 
+With Chrome installed and the built preview running, use `node --test scripts/station.test.mjs` to check that the first click works while artwork is loading. Set `STATION_URL` if the preview uses a different address from `http://localhost:4321/`.
+
 ## Development
 
 ```bash

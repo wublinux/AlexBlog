@@ -1350,7 +1350,13 @@ function mountStation(root) {
 		{ once: true },
 	);
 }
-document.addEventListener('astro:page-load', () => {
+
+// Bind before slow images finish loading. Astro reuses this module on client navigation.
+function bootStation() {
 	const root = document.getElementById('alex-sea');
-	if (root) mountStation(root);
-});
+	if (!root || root.hasAttribute('data-ready')) return;
+	mountStation(root);
+	root.setAttribute('data-ready', '');
+}
+bootStation();
+document.addEventListener('astro:page-load', bootStation);

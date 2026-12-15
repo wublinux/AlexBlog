@@ -17,10 +17,10 @@ const content = readFileSync('public/easter-egg/content.html', 'utf8');
 	<div data-easter-egg-content class="font-serif leading-relaxed" set:html={content} />
 </dialog>
 <script>
-	document.addEventListener('astro:page-load', () => {
+	function bindEgg() {
 		const trigger = document.querySelector<HTMLElement>('[data-easter-egg-trigger]');
 		const overlay = document.querySelector<HTMLDialogElement>('[data-easter-egg-overlay]');
-		if (!trigger || !overlay) return;
+		if (!trigger || !overlay || trigger.onclick) return;
 		let clicks = 0;
 		let last = 0;
 		trigger.onclick = () => {
@@ -35,5 +35,7 @@ const content = readFileSync('public/easter-egg/content.html', 'utf8');
 		overlay.onclick = (event) => {
 			if (event.target === overlay) overlay.close();
 		};
-	});
+	}
+	bindEgg();
+	document.addEventListener('astro:page-load', bindEgg);
 </script>

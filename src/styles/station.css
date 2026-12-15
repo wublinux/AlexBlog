@@ -25,6 +25,9 @@ body.station-home {
 #alex-sea * {
 	box-sizing: border-box;
 }
+#alex-sea:not([data-ready]) :is(.controls, .bench, .pet, .compact) {
+	visibility: hidden;
+}
 #alex-sea [hidden] {
 	display: none !important;
 }

@@ -34,6 +34,7 @@
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.19",
     "pagefind": "^1.6.0",
+    "playwright-core": "^1.63.0",
     "satori": "^0.63.2",
     "wawoff2": "^2.0.1"
   }
